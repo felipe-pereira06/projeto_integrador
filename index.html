@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RUNNER WOLF (Projeto Integrador)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div style="display:none;">
+    <img id="player" src="player.png" alt="Player" />
+    <img id="layer1" src="layer-1.png" alt="Background 1" />
+    <img id="layer2" src="layer-2.png" alt="Background 2" />
+    <img id="layer3" src="layer-3.png" alt="Background 3" />
+    <img id="layer4" src="layer-4.png" alt="Background 4" />
+    <img id="layer5" src="layer-5.png" alt="Background 5" />
+    <img id="enemy_fly" src="enemy_fly.png" alt="Enemy Fly" />
+    <img id="enemy_plant" src="enemy_plant.png" alt="Enemy Plant" />
+    <img id="enemy_spider" src="enemy_spider_big.png" alt="Enemy Spider" />
+    <img id="fire" src="fire.png" alt="Fire" />
+    <img id="collisionAnimation" src="boom.png" alt="Boom" />
+    <img id="lives" src="heart.png" alt="Lives" />
+  </div>
+  
+  <audio id="boom_sfx" src="boom.wav" preload="auto"></audio>
+
+  <div id="game-container">
+    
+    <div class="sidebar left-sidebar">
+      <h2>STATUS</h2>
+      <div class="stat-box">
+        <h3>Vidas</h3>
+        <div id="lives-display">❤❤❤❤❤</div>
+      </div>
+      <div class="stat-box">
+        <h3>Tempo</h3>
+        <span id="time-display">0.0s</span>
+      </div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="canvas1"></canvas>
+      
+      <div id="pause-overlay" style="display:none;">
+          <h1 id="pause-text">PAUSADO</h1>
+      </div>
+      
+      <div id="game-menu">
+        <h1 id="menu-title">RUNNER WOLF</h1>
+        <p>ESCOLHA A DIFICULDADE:</p>
+        
+        <div class="button-group">
+          <button class="diff-btn" data-speed="0.85">FÁCIL</button>
+          <button class="diff-btn" data-speed="1.55">MÉDIO</button>
+          <button class="diff-btn" data-speed="2.35">DIFÍCIL</button>
+          <button class="diff-btn" data-speed="4.00">MUITO DIFÍCIL</button>
+        </div>
+        <button id="restart-btn" style="display: none;">Voltar ao Menu</button>
+      </div>
+      
+      <button id="pause-btn" style="display: none;">PAUSE (P)</button>
+    </div>
+
+    <div class="sidebar right-sidebar">
+      <h2>PONTOS</h2>
+      <div class="score-box">
+        <span id="score-display">0</span>
+      </div>
+      <div class="info-box">
+        <p><strong>Controles:</strong></p>
+        <p>Setas: Mover</p>
+        <p>Enter: Atacar</p>
+        <p>P: Pausar/Retomar</p>
+        <p>D: Debug Mode</p>
+      </div>
+    </div>
+
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

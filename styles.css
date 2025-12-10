@@ -1,0 +1,239 @@
+*{margin:0;padding:0;box-sizing:border-box}
+#canvas1{
+  border:5px solid #000;
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  max-width:100%;max-height:100%;
+}
+#player,#layer1,#layer2,#layer3,#layer4,#layer5,#enemy_fly,#enemy_plant,#enemy_spider,#fire,#collisionAnimation,#lives{display:none}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: black;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* "container" que segura as 3 partes (Menu Esq, jogo, Menu Dir) */
+#game-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px; /* Largura total */
+    height: 540px;     
+    border: 2px solid #444;
+    background: #222;
+}
+
+/* estilo barras laterais */
+.sidebar {
+    width: 220px;
+    background: #1a1a1a;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-right: 2px solid #444;
+    border-left: 2px solid #444;
+    text-align: center;
+}
+
+.left-sidebar { border-right: none; }
+.right-sidebar { border-left: none; }
+
+.sidebar h2 {
+    color: #ffcc00;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #555;
+    width: 100%;
+    padding-bottom: 5px;
+}
+
+.stat-box, .score-box {
+    margin-bottom: 30px;
+    background: #333;
+    padding: 15px;
+    border-radius: 8px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.stat-box h3 {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+#score-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #f7f6f4;
+}
+
+#lives-display {
+    color: red;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+}
+
+#time-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.info-box {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-top: auto;
+    line-height: 1.5;
+}
+
+
+.canvas-wrapper 
+{
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    overflow: hidden;
+}
+
+canvas 
+{
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* MENU*/
+#game-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9); /* fundo escuro */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* PAUSE OVERLAY*/
+#pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 90;
+    pointer-events: none;
+}
+
+#pause-text {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 4px 4px 0 #ffcc00;
+    animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+#menu-title {
+    font-size: 3rem;
+    color: #ffcc00;
+    text-shadow: 3px 3px 0 #fff;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+
+#menu-title.win {
+    color: #4CAF50; 
+}
+
+#game-menu p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+    width: 80%;
+}
+
+/* estilo dos botões */
+button {
+    padding: 15px 25px;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    background: #ffcc00;
+    color: black;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.2s;
+    z-index: 101;
+}
+
+button:hover 
+{
+    transform: scale(1.1);
+    background: #fff;
+    color: black;
+    box-shadow: 0 0 15px white;
+}
+
+#restart-btn {
+    background: #ff4444;
+    color: white;
+    font-size: 1.2rem;
+    border: 2px solid white;
+}
+#restart-btn:hover {
+    background: white;
+    color: red;
+}
+
+/* botao de pause*/
+#pause-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    background: #333;
+    color: white;
+    border-color: #ffcc00;
+    z-index: 50;
+}
+
+#pause-btn:hover {
+    transform: scale(1.05);
+    background: #ffcc00;
+    color: black;
+    box-shadow: 0 0 10px #ffcc00;
+}

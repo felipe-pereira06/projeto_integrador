@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../codigos - vscode"
+		},
+		{
+			"path": "../javascript"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "projeto_prw1"
+	}
+}
